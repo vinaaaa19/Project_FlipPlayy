@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FlipPlay — Satu Tempat, Banyak Dunia</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    #mediaMessage { scroll-margin-top: 7rem; }
+
+    body {
+      background: #090b18;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        90deg,
+        #a78bfa,
+        #60a5fa,
+        #f472b6
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(124, 58, 237, 0.25),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 80% 30%,
+          rgba(59, 130, 246, 0.2),
+          transparent 30%
+        ),
+        #090b18;
+    }
+
+    .content-card {
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .content-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    :focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+ 
+<!-- NAVBAR -->
+<header class="fixed top-0 z-50 w-full border-b border-white/10 bg-[#090b18]/90 backdrop-blur-xl">
+
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+        <!-- LOGO -->
+        <a href="#beranda" class="flex shrink-0 items-center gap-2 text-2xl font-extrabold tracking-wide">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-purple-500/20">
+                ▶
+            </span>
+            <span class="text-white">
+                FLIP<span class="text-purple-400">PLAY</span>
+            </span>
+        </a>
+
+        <!-- MENU DESKTOP -->
+        <div class="hidden items-center gap-8 font-medium text-slate-300 md:flex">
+            <a href="#beranda" class="transition hover:text-cyan-400">Beranda</a>
+            <a href="#jelajahi" class="transition hover:text-cyan-400">Jelajahi</a>
+            <a href="#fitur" class="transition hover:text-cyan-400">Fitur</a>
+            <a href="#kontak" class="transition hover:text-cyan-400">Kontak</a>
+        </div>
+
+        <!-- USER ACTIONS DESKTOP -->
+        <div id="userActions" class="hidden md:flex items-center gap-3">
+            <span id="userName" class="text-sm font-semibold text-white"></span>
+
+            <a id="creatorStudioLink" href="#creator-studio"
+                class="hidden rounded-xl bg-purple-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-700">
+                Creator Studio
+            </a>
+
+            <button id="logoutButton" type="button"
+                class="rounded-xl border border-red-400/40 px-4 py-2 text-sm font-semibold text-red-300 transition hover:bg-red-500/10">
+                Logout
+            </button>
+        </div>
+
+        <!-- TOMBOL MOBILE -->
+        <button
+            id="menuButton"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="rounded-lg border border-white/15 px-3 py-2 text-white transition hover:bg-white/10 md:hidden">
+            ☰
+        </button>
+
+    </nav>
+
+    <!-- NAVIGASI MOBILE -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-[#090b18] px-6 py-5 md:hidden">
+
+        <div class="flex flex-col gap-5 text-sm font-medium text-slate-300">
+
+            <a href="#beranda" class="transition hover:text-cyan-400">Beranda</a>
+            <a href="#jelajahi" class="transition hover:text-cyan-400">Jelajahi</a>
+            <a href="#fitur" class="transition hover:text-cyan-400">Fitur</a>
+            <a href="#kontak" class="transition hover:text-cyan-400">Kontak</a>
+
+            <!-- USER ACTIONS MOBILE -->
+            <div id="mobileUserActions" class="hidden flex-col gap-3 border-t border-white/10 pt-4">
+
+                <span id="mobileUserName" class="text-sm font-semibold text-white"></span>
+
+                <a id="mobileCreatorStudioLink" href="#creator-studio"
+                    class="hidden rounded-xl bg-purple-600 px-4 py-3 text-center font-semibold text-white">
+                    Creator Studio
+                </a>
+
+                <button id="mobileLogoutButton" type="button"
+                    class="rounded-xl border border-red-400/40 px-4 py-3 font-semibold text-red-300">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+</header>
+
+<!--  HERO -->
+<main>
+  <section id="beranda" class="relative overflow-hidden bg-[#090b18] text-white">
+    <div class="mx-auto grid min-h-[650px] max-w-7xl items-center gap-8 px-6 py-24 lg:grid-cols-2">
+
+      <!-- Hero Text -->
+      <div class="relative z-10">
+        <p class="mb-5 inline-flex items-center rounded-full border border-blue-500/40 bg-blue-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+          ✦ Your Entertainment Universe
+        </p>
+
+        <h1 class="text-5xl font-extrabold leading-tight sm:text-6xl lg:text-7xl">
+          Satu tempat,<br>
+          <span class="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            banyak dunia.
+          </span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+          Temukan berbagai hiburan favoritmu mulai dari anime, drama,
+          manga, hingga light novel dalam satu tempat.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#jelajahi"
+             class="rounded-full bg-gradient-to-r from-blue-500 to-pink-500 px-7 py-4 font-bold text-white transition hover:scale-105">
+            Mulai Jelajahi →
+          </a>
+
+          <a href="#fitur"
+             class="rounded-full border border-blue-400/50 px-7 py-4 font-semibold text-white transition hover:bg-blue-500/10">
+            ▦ Lihat Fitur
+          </a>
+        </div>
+        
+        <div class="mt-16 flex flex-wrap gap-x-8 gap-y-4 border-b border-white/10 pb-5 text-sm font-semibold tracking-wide">
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+<div class="relative flex min-h-[350px] items-center justify-center lg:min-h-[560px]">
+
+    <!-- Background Glow -->
+    <div class="absolute inset-10 rounded-full bg-blue-600/30 blur-[90px]"></div>
+    <div class="absolute right-10 top-10 h-64 w-64 rounded-full bg-purple-600/20 blur-[100px]"></div>
+
+    <!-- Poster Composition -->
+    <div class="relative z-10 grid w-full max-w-xl grid-cols-2 gap-4">
+
+        <!-- Poster Utama -->
+        <div class="col-span-2 overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-purple-500/20">
+            <img
+                src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1000"
+                alt="Ilustrasi anime"
+                loading="lazy"
+                class="h-64 w-full object-cover transition duration-700 hover:scale-105 sm:h-80"
+            >
+        </div>
+
+        <!-- Poster Kecil -->
+        <div class="overflow-hidden rounded-2xl border border-white/10">
+            <img
+                src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600"
+                alt="Ilustrasi hiburan"
+                loading="lazy"
+                class="h-36 w-full object-cover transition duration-700 hover:scale-110"
+            >
+        </div>
+
+        <div class="flex items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-purple-600/30 to-pink-600/20 p-5 backdrop-blur-xl">
+            <div class="text-center">
+                <p class="text-3xl font-extrabold">4+</p>
+                <p class="mt-2 text-xs font-semibold text-slate-300">
+                    Kategori Hiburan
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    </div>
+  </section>
+
+
+    <!-- CONTENT -->
+    <section
+      id="jelajahi"
+      class="mx-auto max-w-7xl px-6 py-20"
+    >
+
+      <div class="mb-10">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">
+          Jelajahi
+        </p>
+
+        <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
+          Temukan hiburan favoritmu
+        </h2>
+
+        <p class="mt-4 max-w-2xl text-slate-400">
+          Pilih kategori yang ingin kamu jelajahi dan temukan
+          berbagai konten menarik.
+        </p>
+      </div>
+
+<!-- Cards -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+  <a href="#anime-section"
+     class="content-card group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-blue-400/60">
+
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Sketch_of_gojo_satoru.jpg"
+      alt="Gojo Satoru - Jujutsu Kaisen"
+      loading="lazy"
+      class="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+    >
+
+    <div class="p-5">
+      <p class="text-sm text-blue-400">Anime</p>
+      <h3 class="mt-1 text-xl font-bold">Anime</h3>
+      <p class="mt-3 text-sm leading-6 text-slate-400">
+        Saksikan berbagai cerita anime dari berbagai genre dan karakter favorit.
+      </p>
+      <span class="mt-4 inline-block text-sm font-semibold text-blue-400">
+        Jelajahi Anime →
+      </span>
+    </div>
+  </a>
+
+  <a href="#drama-section"
+     class="content-card group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-pink-400/60">
+
+    <img
+      src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=600&auto=format&fit=crop&q=80"
+      alt="K-drama aesthetic"
+      loading="lazy"
+      class="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+    >
+
+    <div class="p-5">
+      <p class="text-sm text-pink-400">Drama</p>
+      <h3 class="mt-1 text-xl font-bold">Drama</h3>
+      <p class="mt-3 text-sm leading-6 text-slate-400">
+        Temukan drama menarik dengan cerita seru dan menghibur.
+      </p>
+      <span class="mt-4 inline-block text-sm font-semibold text-pink-400">
+        Jelajahi Drama →
+      </span>
+    </div>
+  </a>
+
+  <a href="#manga-section"
+     class="content-card group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-purple-400/60">
+
+    <img
+      src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=600&q=80"
+      alt="Manga"
+      loading="lazy"
+      class="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+    >
+
+    <div class="p-5">
+      <p class="text-sm text-purple-400">Manga</p>
+      <h3 class="mt-1 text-xl font-bold">Manga</h3>
+      <p class="mt-3 text-sm leading-6 text-slate-400">
+        Baca berbagai manga dan ikuti kisah karakter favoritmu.
+      </p>
+      <span class="mt-4 inline-block text-sm font-semibold text-purple-400">
+        Jelajahi Manga →
+      </span>
+    </div>
+  </a>
+
+  <a href="#novel-section"
+     class="content-card group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60">
+
+    <img
+      src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80"
+      alt="Novel"
+      loading="lazy"
+      class="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+    >
+
+    <div class="p-5">
+      <p class="text-sm text-cyan-400">Novel</p>
+      <h3 class="mt-1 text-xl font-bold">Novel</h3>
+      <p class="mt-3 text-sm leading-6 text-slate-400">
+        Nikmati cerita yang lebih mendalam melalui berbagai novel.
+      </p>
+      <span class="mt-4 inline-block text-sm font-semibold text-cyan-400">
+        Jelajahi Novel →
+      </span>
+    </div>
+  </a>
+
+</div>
+
+</section>
+
+<!-- CONTENT SECTIONS -->
+
+<!-- CONTENT SECTIONS -->
+
+<!-- 01. ANIME -->
+<section id="anime-section" class="relative overflow-hidden border-y border-white/10 bg-[#0b1020] text-white">
+    <div class="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <div class="mb-9">
+            <div class="mb-3 flex items-center gap-3">
+                <span class="h-8 w-1 rounded-full bg-blue-500"></span>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">01 · Animeverse</p>
+            </div>
+
+            <h2 class="text-3xl font-extrabold sm:text-4xl">
+                Find Your Next
+                <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Anime.</span>
+            </h2>
+
+            <p class="mt-3 max-w-xl text-slate-400">
+                Temukan anime favoritmu dari berbagai genre dan petualangan menarik.
+            </p>
+        </div>
+
+        <label for="animeSearch" class="mb-2 block text-sm font-semibold">Cari anime</label>
+        <input id="animeSearch" data-search="anime" type="search" placeholder="Contoh: Naruto, One Piece..."
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 placeholder:text-slate-500">
+
+        <div class="my-6 flex flex-wrap gap-3">
+            <button data-aura="all" data-filter="anime" aria-pressed="true" class="aura-button rounded-full bg-blue-500 px-5 py-2 font-semibold text-white transition hover:bg-blue-600">✨ Semua</button>
+            <button data-aura="energy" data-filter="anime" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-blue-400">⚡ Action</button>
+            <button data-aura="melancholy" data-filter="anime" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-blue-400">🌙 Drama / Romance</button>
+            <button data-aura="binge" data-filter="anime" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-blue-400">🍿 Banyak episode</button>
+        </div>
+
+        <p id="animeStatus" role="status" aria-live="polite" class="mb-5 text-sm text-slate-400">Sedang memuat anime...</p>
+        <button id="retryAnime" data-retry="anime" class="mb-5 hidden rounded-xl bg-blue-500 px-5 py-2 font-semibold text-white">Coba Lagi</button>
+        <div id="animeGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+</section>
+
+<!-- 02. MANGA -->
+<section id="manga-section" class="relative overflow-hidden border-b border-white/10 bg-[#090b18] text-white">
+    <div class="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-purple-600/10 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <div class="mb-9">
+            <div class="mb-3 flex items-center gap-3">
+                <span class="h-8 w-1 rounded-full bg-purple-500"></span>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-purple-400">02 · Manga World</p>
+            </div>
+
+            <h2 class="text-3xl font-extrabold sm:text-4xl">
+                Discover Your Next
+                <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Manga.</span>
+            </h2>
+
+            <p class="mt-3 max-w-xl text-slate-400">
+                Jelajahi manga dan temukan cerita seru dari berbagai genre.
+            </p>
+        </div>
+
+        <label for="mangaSearch" class="mb-2 block text-sm font-semibold">Cari manga</label>
+        <input id="mangaSearch" data-search="manga" type="search" placeholder="Contoh: One Piece, Berserk..."
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-500/20 placeholder:text-slate-500">
+
+        <div class="my-6 flex flex-wrap gap-3">
+            <button data-aura="all" data-filter="manga" aria-pressed="true" class="aura-button rounded-full bg-blue-500 px-5 py-2 font-semibold text-white transition hover:bg-blue-600">✨ Semua</button>
+            <button data-aura="energy" data-filter="manga" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-purple-400">⚡ Action</button>
+            <button data-aura="melancholy" data-filter="manga" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-purple-400">🌙 Drama / Romance</button>
+            <button data-aura="binge" data-filter="manga" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-purple-400">🍿 Banyak chapter</button>
+        </div>
+
+        <p id="mangaStatus" role="status" aria-live="polite" class="mb-5 text-sm text-slate-400">Sedang memuat manga...</p>
+        <button id="retryManga" data-retry="manga" class="mb-5 hidden rounded-xl bg-purple-500 px-5 py-2 font-semibold text-white">Coba Lagi</button>
+        <div id="mangaGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+</section>
+
+<!-- 03. DRAMA -->
+<section id="drama-section" class="relative overflow-hidden border-b border-white/10 bg-[#0b1020] text-white">
+    <div class="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-pink-600/10 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <div class="mb-9">
+            <div class="mb-3 flex items-center gap-3">
+                <span class="h-8 w-1 rounded-full bg-pink-500"></span>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-pink-400">03 · Drama Universe</p>
+            </div>
+
+            <h2 class="text-3xl font-extrabold sm:text-4xl">
+                Find Your Next
+                <span class="bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent">Drama.</span>
+            </h2>
+
+            <p class="mt-3 max-w-xl text-slate-400">
+                Temukan serial drama untuk menemani waktu luangmu.
+            </p>
+        </div>
+
+        <label for="dramaSearch" class="mb-2 block text-sm font-semibold">Cari drama atau serial</label>
+        <input id="dramaSearch" data-search="drama" type="search" placeholder="Contoh: Sherlock, Friends..."
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20 placeholder:text-slate-500">
+
+        <div class="my-6 flex flex-wrap gap-3">
+            <button data-aura="all" data-filter="drama" aria-pressed="true" class="aura-button rounded-full bg-blue-500 px-5 py-2 font-semibold text-white transition hover:bg-blue-600">✨ Semua</button>
+            <button data-aura="energy" data-filter="drama" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-pink-400">⚡ Action / Thriller</button>
+            <button data-aura="melancholy" data-filter="drama" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-pink-400">🌙 Drama / Romance</button>
+            <button data-aura="binge" data-filter="drama" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-pink-400">🍿 Banyak episode</button>
+        </div>
+
+        <p id="dramaStatus" role="status" aria-live="polite" class="mb-5 text-sm text-slate-400">Sedang memuat drama...</p>
+        <button id="retryDrama" data-retry="drama" class="mb-5 hidden rounded-xl bg-pink-500 px-5 py-2 font-semibold text-white">Coba Lagi</button>
+        <div id="dramaGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+</section>
+
+<!-- 04. LIGHT NOVEL -->
+<section id="novel-section" class="relative overflow-hidden border-b border-white/10 bg-[#090b18] text-white">
+    <div class="pointer-events-none absolute -left-32 bottom-10 h-80 w-80 rounded-full bg-cyan-600/10 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <div class="mb-9">
+            <div class="mb-3 flex items-center gap-3">
+                <span class="h-8 w-1 rounded-full bg-cyan-500"></span>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">04 · Novelverse</p>
+            </div>
+
+            <h2 class="text-3xl font-extrabold sm:text-4xl">
+                Get Lost in a
+                <span class="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Story.</span>
+            </h2>
+
+            <p class="mt-3 max-w-xl text-slate-400">
+                Jelajahi novel dan buku dari berbagai genre dan dunia cerita.
+            </p>
+        </div>
+
+        <label for="novelSearch" class="mb-2 block text-sm font-semibold">Cari novel atau buku</label>
+        <input id="novelSearch" data-search="novel" type="search" placeholder="Contoh: fantasy, light novel..."
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 placeholder:text-slate-500">
+
+        <div class="my-6 flex flex-wrap gap-3">
+            <button data-aura="all" data-filter="novel" aria-pressed="true" class="aura-button rounded-full bg-blue-500 px-5 py-2 font-semibold text-white transition hover:bg-blue-600">✨ Semua</button>
+            <button data-aura="energy" data-filter="novel" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-cyan-400">⚡ Action / Fantasy</button>
+            <button data-aura="melancholy" data-filter="novel" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-cyan-400">🌙 Romance / Drama</button>
+            <button data-aura="binge" data-filter="novel" aria-pressed="false" class="aura-button rounded-full border border-white/15 px-5 py-2 transition hover:border-cyan-400">🍿 Buku tebal</button>
+        </div>
+
+        <p id="novelStatus" role="status" aria-live="polite" class="mb-5 text-sm text-slate-400">Sedang memuat novel...</p>
+        <button id="retryNovel" data-retry="novel" class="mb-5 hidden rounded-xl bg-cyan-500 px-5 py-2 font-semibold text-white">Coba Lagi</button>
+        <div id="novelGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+</section>
+
+<section id="creator-studio" class="hidden border-y border-white/10 bg-[#0d1224]">
+  <div class="mx-auto max-w-7xl px-6 py-20">
+    <div class="mb-10">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-purple-400">
+        CREATOR AREA
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Creator Studio</h2>
+      <p class="mt-3 text-slate-400">
+        Kelola konten anime, manga, drama, dan light novel FlipPlay.
+      </p>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      <form id="mediaForm" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <h3 id="mediaFormTitle" class="mb-6 text-xl font-bold">Tambah Konten</h3>
+
+        <input id="mediaId" type="hidden">
+
+        <div class="mb-5">
+          <label for="mediaTitle" class="mb-2 block text-sm font-medium">Judul</label>
+          <input id="mediaTitle" type="text" required maxlength="255"
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white"
+            placeholder="Masukkan judul konten">
+          <p id="mediaTitleError" class="mt-1 text-sm text-red-400"></p>
+        </div>
+
+        <div class="mb-5">
+          <label for="mediaType" class="mb-2 block text-sm font-medium">Kategori</label>
+          <select id="mediaType" required
+            class="w-full rounded-xl border border-white/10 bg-[#111629] px-4 py-3 text-white">
+            <option value="">Pilih kategori</option>
+            <option value="anime">Anime</option>
+            <option value="manga">Manga</option>
+            <option value="drama">Drama</option>
+            <option value="light_novel">Light Novel</option>
+          </select>
+          <p id="mediaTypeError" class="mt-1 text-sm text-red-400"></p>
+        </div>
+
+        <div class="mb-5">
+          <label for="mediaSynopsis" class="mb-2 block text-sm font-medium">Sinopsis</label>
+          <textarea id="mediaSynopsis" rows="5"
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white"
+            placeholder="Masukkan sinopsis konten"></textarea>
+          <p id="mediaSynopsisError" class="mt-1 text-sm text-red-400"></p>
+        </div>
+
+        <div class="mb-5">
+          <label for="mediaCover" class="mb-2 block text-sm font-medium">Cover Gambar</label>
+          <input id="mediaCover" type="file" accept="image/jpeg,image/png,image/jpg"
+            class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-slate-300">
+          <p class="mt-2 text-xs text-slate-500">Format JPG/PNG, maksimal 5 MB.</p>
+          <p id="mediaCoverError" class="mt-1 text-sm text-red-400"></p>
+        </div>
+
+        <img id="coverPreview" class="mb-5 hidden max-h-64 rounded-xl object-contain" alt="Preview cover">
+
+        <p id="mediaMessage" role="status" aria-live="polite" class="mb-4 hidden text-sm"></p>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="saveMediaButton" type="submit"
+            class="rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 font-semibold text-white disabled:opacity-50">
+            Simpan Konten
+          </button>
+          <button id="cancelEditButton" type="button"
+            class="hidden rounded-xl border border-white/20 px-6 py-3 text-white">
+            Batal
+          </button>
+        </div>
+      </form>
+
+      <div>
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <h3 class="text-xl font-bold">Daftar Konten</h3>
+          <button id="refreshMediaButton" type="button"
+            class="rounded-xl border border-white/20 px-4 py-2 text-sm hover:bg-white/10">
+            Refresh
+          </button>
+        </div>
+
+        <p id="creatorListStatus" role="status" class="mb-5 text-sm text-slate-400"></p>
+        <div id="creatorMediaList" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- JELAJAHI KATEGORI -->
+<section id="jelajahi" class="relative overflow-hidden bg-[#090b18] text-white">
+    <div class="pointer-events-none absolute -left-20 top-20 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-purple-600/20 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-28">
+
+        <div class="mb-12 text-center">
+            <p class="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
+                EXPLORE FLIPPLAY
+            </p>
+
+            <h2 class="mt-4 text-4xl font-extrabold sm:text-5xl">
+                Jelajahi Dunia
+                <span class="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                    FlipPlay
+                </span>
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-2xl text-slate-400">
+                Temukan berbagai hiburan favoritmu dalam satu platform.
+                Pilih dunia yang ingin kamu jelajahi!
+            </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- ANIME -->
+            <a href="./Anime/anime.html"
+               class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-2 hover:border-blue-400/70 hover:shadow-xl hover:shadow-blue-500/10">
+                <div class="overflow-hidden">
+                    <img src="./images/ANIME2.jpg"
+                         alt="Anime"
+                         loading="lazy"
+                         class="h-56 w-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold">Anime</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-400">
+                        Nikmati berbagai cerita anime favoritmu.
+                    </p>
+                    <p class="mt-5 font-semibold text-blue-400">Jelajahi Anime →</p>
+                </div>
+            </a>
+
+            <!-- DRAMA -->
+            <a href="./Drama/drama.html"
+               class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-2 hover:border-purple-400/70 hover:shadow-xl hover:shadow-purple-500/10">
+                <div class="overflow-hidden">
+                    <img src="./images/Drama2.jpg"
+                         alt="Drama"
+                         loading="lazy"
+                         class="h-56 w-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold">Drama</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-400">
+                        Temukan serial dan kisah drama menarik.
+                    </p>
+                    <p class="mt-5 font-semibold text-purple-400">Jelajahi Drama →</p>
+                </div>
+            </a>
+
+            <!-- MANGA -->
+            <a href="./Manga/manga.html"
+               class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-2 hover:border-pink-400/70 hover:shadow-xl hover:shadow-pink-500/10">
+                <div class="overflow-hidden">
+                    <img src="./images/MANGA2.jpg"
+                         alt="Manga"
+                         loading="lazy"
+                         class="h-56 w-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold">Manga</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-400">
+                        Baca manga pilihan dari berbagai genre.
+                    </p>
+                    <p class="mt-5 font-semibold text-pink-400">Jelajahi Manga →</p>
+                </div>
+            </a>
+
+            <!-- LIGHT NOVEL -->
+            <a href="./Light Novel/light-novel.html"
+               class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-2 hover:border-cyan-400/70 hover:shadow-xl hover:shadow-cyan-500/10">
+                <div class="overflow-hidden">
+                    <img src="./images/NO2.jpg"
+                         alt="Light Novel"
+                         loading="lazy"
+                         class="h-56 w-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold">Light Novel</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-400">
+                        Masuki dunia cerita melalui light novel.
+                    </p>
+                    <p class="mt-5 font-semibold text-cyan-400">Jelajahi Novel →</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    <!-- FEATURES -->
+    <section id="fitur" class="relative overflow-hidden border-y border-white/10 bg-[#080d1c]">
+      <div class="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-blue-600/20 blur-[120px]"></div>
+      <div class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-purple-600/20 blur-[120px]"></div>
+
+      <div class="relative mx-auto max-w-7xl px-6 py-20 lg:py-28">
+        <div class="mb-12">
+          <div class="flex items-center gap-5">
+            <p class="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
+              FITUR
+            </p>
+            <span class="h-px w-14 bg-cyan-400/40"></span>
+          </div>
+
+          <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Kenapa
+            <span class="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+              FlipPlay?
+            </span>
+          </h2>
+
+          <p class="mt-5 text-lg text-slate-400">
+            Semua cerita favoritmu, dalam satu universe.
+          </p>
+        </div>
+
+        
+<div class="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+    <!-- FITUR 1 -->
+    <article class="group rounded-2xl border border-blue-400/20 bg-gradient-to-br from-blue-500/10 to-transparent p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-400/60 hover:shadow-xl hover:shadow-blue-500/10">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.5">
+                <path d="M24 5 44 16 24 27 4 16 24 5Z"/>
+                <path d="M4 24 24 35 44 24"/>
+                <path d="M4 32 24 43 44 32"/>
+            </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-white">Semua dalam satu tempat</h3>
+        <p class="mt-4 leading-7 text-slate-400">
+            Anime, manga, drama, dan light novel dalam satu platform.
+        </p>
+    </article>
+
+    <!-- FITUR 2 -->
+    <article class="group rounded-2xl border border-purple-400/20 bg-gradient-to-br from-purple-500/10 to-transparent p-7 transition duration-300 hover:-translate-y-2 hover:border-purple-400/60 hover:shadow-xl hover:shadow-purple-500/10">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <circle cx="24" cy="24" r="20"/>
+                <path d="m30 17-5 13-13 5 5-13 13-5Z"/>
+                <path d="m25 30-8-8"/>
+            </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-white">Temukan favorit baru</h3>
+        <p class="mt-4 leading-7 text-slate-400">
+            Jelajahi berbagai cerita yang sesuai dengan mood kamu.
+        </p>
+    </article>
+
+    <!-- FITUR 3 -->
+    <article class="group rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/10 to-transparent p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/60 hover:shadow-xl hover:shadow-cyan-500/10">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <rect x="3" y="5" width="31" height="24" rx="3"/>
+                <path d="M12 36h13M18 29v7"/>
+                <rect x="31" y="23" width="14" height="22" rx="3"/>
+                <path d="M36 27h4M37 41h2"/>
+            </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-white">Nyaman di semua layar</h3>
+        <p class="mt-4 leading-7 text-slate-400">
+            Tampilan adaptif untuk desktop, tablet, dan perangkat mobile.
+        </p>
+    </article>
+
+    <!-- FITUR 4 -->
+    <article class="group rounded-2xl border border-pink-400/20 bg-gradient-to-br from-pink-500/10 to-transparent p-7 transition duration-300 hover:-translate-y-2 hover:border-pink-400/60 hover:shadow-xl hover:shadow-pink-500/10">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M27 3 8 27h13l-2 18 21-27H26l1-15Z"/>
+            </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-white">Simpel dan nyaman</h3>
+        <p class="mt-4 leading-7 text-slate-400">
+            Navigasi mudah dengan pengalaman menjelajah yang praktis.
+        </p>
+    </article>
+
+</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontak" class="relative isolate overflow-hidden border-t border-white/10 bg-[#080d1c]">
+      <!-- Glow background -->
+      <div class="pointer-events-none absolute -left-32 top-20 -z-10 h-80 w-80 rounded-full bg-blue-600/20 blur-[120px]"></div>
+      <div class="pointer-events-none absolute -right-32 bottom-0 -z-10 h-80 w-80 rounded-full bg-purple-600/20 blur-[120px]"></div>
+
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:py-28">
+        <div class="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+
+          <div class="pt-2">
+            <div class="flex items-center gap-4">
+              <p class="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
+                HUBUNGI KAMI
+              </p>
+              <span class="h-px w-12 bg-cyan-400/50"></span>
+            </div>
+
+            <h2 class="mt-5 text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+              Punya sesuatu untuk
+              <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                diceritakan?
+              </span>
+            </h2>
+
+            <p class="mt-6 max-w-lg leading-8 text-slate-400">
+              Ada saran, masukan, atau hal yang ingin kamu bagikan?
+              Kami siap mendengarkan. Yuk, bikin pengalaman FlipPlay jadi lebih seru!
+            </p>
+
+            <div class="mt-9 space-y-4">
+              <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-2xl">
+                  ✨
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white">Punya ide menarik?</h3>
+                  <p class="mt-1 text-sm text-slate-400">Bagikan saran untuk FlipPlay.</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-2xl">
+                  💜
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white">Cerita favoritmu</h3>
+                  <p class="mt-1 text-sm text-slate-400">Beri tahu kami apa yang kamu suka.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form
+            id="contactForm"
+            class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 shadow-[0_0_50px_rgba(59,130,246,0.08)] backdrop-blur-xl sm:p-8 lg:p-10"
+          >
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold text-white">Kirim pesanmu</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Isi formulir di bawah ini, ya!
+              </p>
+            </div>
+
+            <div class="mb-5">
+              <label for="name" class="mb-2 block text-sm font-medium text-slate-200">
+                Nama
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="Masukkan nama kamu"
+                class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+              >
+            </div>
+
+            <div class="mb-5">
+              <label for="email" class="mb-2 block text-sm font-medium text-slate-200">
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="nama@email.com"
+                class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20"
+              >
+            </div>
+
+            <div class="mb-5">
+              <label for="category" class="mb-2 block text-sm font-medium text-slate-200">
+                Kategori
+              </label>
+              <select
+                id="category"
+                name="category"
+                required
+                class="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3.5 text-white outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20"
+              >
+                <option value="">Pilih kategori</option>
+                <option value="anime">Anime</option>
+                <option value="drama">Drama</option>
+                <option value="manga">Manga</option>
+                <option value="light-novel">Light Novel</option>
+              </select>
+            </div>
+
+            <div class="mb-6">
+              <label for="message" class="mb-2 block text-sm font-medium text-slate-200">
+                Pesan
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tulis ide atau pesanmu di sini..."
+                class="w-full resize-y rounded-xl border border-white/10 bg-black/30 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-400/20"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 px-6 py-4 font-bold text-white shadow-lg shadow-purple-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-purple-500/25"
+            >
+              Kirim Pesan <span class="ml-2">↗</span>
+            </button>
+
+            <p
+              id="formMessage"
+              role="status"
+              aria-live="polite"
+              class="mt-5 hidden rounded-xl border border-green-400/20 bg-green-400/10 p-4 text-sm text-green-300"
+            ></p>
+
+            <p class="mt-5 text-center text-xs leading-5 text-slate-500">
+              Formulir ini hanya untuk demo validasi dan belum mengirim pesan ke server.
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- FOOTER -->
+<footer class="relative overflow-hidden border-t border-white/10 bg-[#060914] text-white">
+
+    <!-- Background Glow -->
+    <div class="pointer-events-none absolute -left-32 top-0 h-64 w-64 rounded-full bg-blue-600/10 blur-[100px]"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-0 h-64 w-64 rounded-full bg-purple-600/10 blur-[100px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6">
+
+        <!-- Footer Main -->
+        <div class="grid gap-12 border-b border-white/10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- BRAND -->
+            <div class="lg:col-span-2">
+                <a href="#beranda" class="inline-flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-xl font-extrabold shadow-lg shadow-purple-500/20">
+                        F
+                    </span>
+                    <span class="text-2xl font-extrabold tracking-tight">
+                        FLIP<span class="gradient-text">PLAY</span>
+                    </span>
+                </a>
+
+                <p class="mt-5 max-w-md text-sm leading-7 text-slate-400">
+                    Satu tempat untuk menikmati berbagai dunia hiburan.
+                    Temukan anime, manga, drama, dan light novel favoritmu
+                    bersama FlipPlay.
+                </p>
+
+                <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-purple-400/20 bg-purple-500/10 px-4 py-2 text-xs font-semibold text-purple-300">
+                    <span class="h-2 w-2 rounded-full bg-purple-400"></span>
+                    Your Entertainment Universe
+                </div>
+            </div>
+
+            <!-- NAVIGASI -->
+            <div>
+                <h3 class="mb-6 text-sm font-bold uppercase tracking-widest text-white">
+                    Navigasi
+                </h3>
+
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a href="#beranda" class="transition hover:text-blue-400">Beranda</a></li>
+                    <li><a href="#jelajahi" class="transition hover:text-blue-400">Jelajahi</a></li>
+                    <li><a href="#fitur" class="transition hover:text-blue-400">Fitur</a></li>
+                    <li><a href="#kontak" class="transition hover:text-blue-400">Kontak</a></li>
+                </ul>
+            </div>
+
+            <!-- KATEGORI -->
+            <div>
+                <h3 class="mb-6 text-sm font-bold uppercase tracking-widest text-white">
+                    Kategori
+                </h3>
+
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a href="#anime-section" class="transition hover:text-blue-400">Anime</a></li>
+                    <li><a href="#manga-section" class="transition hover:text-purple-400">Manga</a></li>
+                    <li><a href="#drama-section" class="transition hover:text-pink-400">Drama</a></li>
+                    <li><a href="#novel-section" class="transition hover:text-cyan-400">Light Novel</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="flex flex-col items-center justify-between gap-4 py-6 text-center sm:flex-row sm:text-left">
+
+            <p class="text-xs text-slate-500">
+                © 2026 FlipPlay. All rights reserved.
+            </p>
+
+            <a href="#beranda" class="group flex items-center gap-2 text-xs font-semibold text-slate-400 transition hover:text-white">
+                Kembali ke atas
+                <span class="transition group-hover:-translate-y-1">↑</span>
+            </a>
+
+        </div>
+
+    </div>
+</footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // Contact Form
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", (event) => {
+
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+
+      const name = document.getElementById("name").value;
+
+      formMessage.textContent =
+        `Pesan demo berhasil divalidasi. Terima kasih, ${name}! Formulir belum terhubung ke server.`;
+
+      formMessage.classList.remove("hidden");
+
+      contactForm.reset();
+
+    });
+
+  </script>
+
+    <script src="./demo.js" defer></script>
+</body>
+</html>

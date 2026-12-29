@@ -21,6 +21,7 @@ class StoreMediaRequest extends FormRequest
             'title' => 'required|string|max:255',
             'type' => 'required|string|in:anime,manga,drama,light_novel',
             'synopsis' => 'nullable|string',
+            'cover_url' => 'nullable|string|max:2048',
         ];
     }
 }

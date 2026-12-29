@@ -1,58 +1,160 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend aplikasi FlipPlay yang dibangun menggunakan Laravel. Backend ini menyediakan REST API untuk autentikasi pengguna, pengelolaan konten, dan komunikasi dengan frontend.
 
-## About Laravel
+## 1. Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP
+- Laravel
+- MySQL
+- JSON Web Token (JWT)
+- REST API
+- Composer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Struktur Folder Penting
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+flip-play-api/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+│
+├── bootstrap/
+├── config/
+├── database/
+│
+├── docs/
+│   ├── API_DOCUMENTATION.MD
+│   └── FlipPlay_API.postman_collection.json
+│
+├── public/
+│   └── flipplay/
+│       ├── index.html
+│       └── demo.js
+│
+├── resources/
+├── routes/
+│   ├── api.php
+│   ├── web.php
+│   └── console.php
+│
+├── storage/
+├── tests/
+├── vendor/
+│
+├── .env
+├── .env.example
+├── artisan
+├── composer.json
+└── composer.lock
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 3. Instalasi
 
-## Contributing
+Jalankan perintah berikut dari folder `flip-play-api`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Install dependency:
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Salin `.env.example` menjadi `.env` jika file `.env` belum tersedia.
 
-## Security Vulnerabilities
+Atur konfigurasi database pada `.env`:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## License
+Generate application key jika belum tersedia:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan key:generate
+```
+
+Pastikan database sudah dibuat dan konfigurasi sesuai dengan MySQL lokal.
+
+## 4. Menjalankan Backend
+
+Jalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
+Backend dapat diakses melalui:
+
+```text
+http://127.0.0.1:8000
+```
+
+Frontend FlipPlay:
+
+```text
+http://127.0.0.1:8000/flipplay/index.html
+```
+
+## 5. API Routes
+
+Definisi endpoint API berada di:
+
+```text
+routes/api.php
+```
+
+Route web berada di:
+
+```text
+routes/web.php
+```
+
+Untuk melihat daftar route yang tersedia, jalankan:
+
+```bash
+php artisan route:list
+```
+
+## 6. Dokumentasi API
+
+Dokumentasi dan koleksi Postman tersedia di:
+
+```text
+docs/API_DOCUMENTATION.MD
+docs/FlipPlay_API.postman_collection.json
+```
+
+Gunakan Postman Collection untuk melakukan pengujian endpoint API.
+
+## 7. Penyimpanan File
+
+File yang diunggah oleh pengguna dikelola melalui sistem penyimpanan Laravel.
+
+Folder penyimpanan utama:
+
+```text
+storage/app/public/
+```
+
+File publik dapat diakses melalui mekanisme penyimpanan publik Laravel yang telah dikonfigurasi pada project.
+
+Jangan menghapus folder `storage` atau mengubah konfigurasi filesystem tanpa memeriksa dampaknya terhadap fitur upload.
+
+## 8. Catatan Penting
+
+- Jangan mengunggah file `.env` ke repository publik.
+- Jangan membagikan token autentikasi.
+- Jangan menjalankan `php artisan migrate:fresh` pada database yang berisi data penting.
+- Jangan menghapus folder `vendor/` jika aplikasi sedang digunakan tanpa memahami proses instalasi dependency.
+- Pastikan MySQL aktif sebelum menjalankan aplikasi jika menggunakan database MySQL.
+
+---
+
+**FlipPlay API — Laravel Backend**

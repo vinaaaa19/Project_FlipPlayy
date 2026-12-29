@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090f">
+
+    <title>Login | FlipPlay</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body>
+    <main class="auth-page">
+
+        <section class="auth-visual">
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+                <a href="login.html" class="brand">
+                    <span class="brand-icon">F</span>
+                    <span>FlipPlay</span>
+                </a>
+
+                <div class="visual-text">
+                    <span class="eyebrow">YOUR ENTERTAINMENT SPACE</span>
+
+                    <h1>
+                        Discover.<br>
+                        Collect.<br>
+                        <span>Enjoy.</span>
+                    </h1>
+
+                    <p>
+                        Temukan dan kumpulkan berbagai hiburan
+                        favoritmu dalam satu tempat.
+                    </p>
+                </div>
+
+                <div class="visual-footer">
+                    Your personal media collection platform.
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-form-wrapper">
+
+                <div class="mobile-brand">
+                    <span class="brand-icon">F</span>
+                    <span>FlipPlay</span>
+                </div>
+
+                <div class="form-heading">
+                    <span class="eyebrow">WELCOME BACK</span>
+                    <h2>Login to your account</h2>
+                    <p>
+                        Masukkan email dan password untuk melanjutkan.
+                    </p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="nama@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-label">
+                            <label for="password">Password</label>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Tampilkan password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        id="authMessage"
+                        class="auth-message hidden"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+
+                    <button
+                        type="submit"
+                        id="loginSubmit"
+                        class="submit-button"
+                    >
+                        Login
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <p class="switch-auth">
+                    Belum punya akun?
+                    <a href="register.html">Daftar sekarang</a>
+                </p>
+
+                <p class="auth-copyright">
+                    © 2026 FlipPlay. All rights reserved.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

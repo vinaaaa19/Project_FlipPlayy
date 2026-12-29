@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FlipPlay</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body>
+
+    <main class="auth-container register-container">
+
+        <section class="auth-form-section register-form-section">
+
+            <div class="auth-card">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+        <span style="font-size:20px;font-weight:800;color:white;">
+            FLIP<span style="color:#a78bfa;">PLAY</span>
+        </span>
+
+        <a href="login.html"
+           style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid #343449;border-radius:10px;background:#151522;color:#c4b5fd;text-decoration:none;font-size:13px;font-weight:600;">
+            ← Kembali
+        </a>
+    </div>
+
+    <div class="auth-heading">
+                   
+                    <h2>Create Account</h2>
+                    <p>Daftar untuk mulai menggunakan FlipPlay.</p>
+                </div>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Masukkan nama lengkap"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="nama@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+    <label for="password">Password</label>
+
+    <div style="position:relative;width:100%;">
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimal 8 karakter"
+            required
+            style="width:100%;box-sizing:border-box;padding-right:85px;"
+        >
+
+        <button
+            type="button"
+            id="togglePassword"
+            style="position:absolute;right:12px;top:50%;transform:translateY(-50%);height:32px;padding:0 12px;border:1px solid #55418a;border-radius:8px;background:#292044;color:#c4b5fd;font-size:12px;font-weight:600;cursor:pointer;"
+        >Lihat</button>
+    </div>
+</div>
+
+                    <div class="form-group">
+    <label for="password_confirmation">Konfirmasi Password</label>
+
+    <div style="position:relative;width:100%;">
+        <input
+            type="password"
+            id="password_confirmation"
+            name="password_confirmation"
+            placeholder="Ulangi password"
+            required
+            style="width:100%;box-sizing:border-box;padding-right:85px;"
+        >
+
+        <button
+            type="button"
+            id="toggleConfirmPassword"
+            style="position:absolute;right:12px;top:50%;transform:translateY(-50%);height:32px;padding:0 12px;border:1px solid #55418a;border-radius:8px;background:#292044;color:#c4b5fd;font-size:12px;font-weight:600;cursor:pointer;"
+        >Lihat</button>
+    </div>
+</div>
+
+                    <div id="authMessage" class="auth-message hidden"></div>
+
+                    <button
+                        type="submit"
+                        id="registerSubmit"
+                        class="submit-button"
+                    >
+                        Buat Akun
+                    </button>
+
+                </form>
+
+                <p class="auth-footer">
+                    Sudah punya akun?
+                    <a href="login.html">Login sekarang</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Media extends Model
 {
-    protected $fillable = ['title', 'type', 'synopsis'];
-
+    protected $fillable = ['title', 'type', 'synopsis', 'cover_url'];
     // Relasi Many-to-Many ke User
     public function users()
     {

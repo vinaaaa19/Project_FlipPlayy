@@ -19,6 +19,7 @@ class MediaResource extends JsonResource
             'title' => $this->title,
             'type' => $this->type,
             'synopsis' => $this->synopsis,
+            'cover_url' => $this->cover_url,
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
             'users' => $this->whenLoaded('users', function () {
                 return $this->users->map(function ($user) {
